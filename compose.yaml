@@ -1,0 +1,97 @@
+name: little-words
+x-spark: &spark
+  image: little-words:1.1-polyglot
+  build: .
+  init: true
+  volumes:
+    - lake:/data
+    - ./src:/app/src:ro
+    - ./fixtures:/app/fixtures:ro
+    - ./tests:/app/tests:ro
+    - ./sql:/app/sql:ro
+  environment:
+    PYSPARK_PYTHON: /usr/local/bin/python
+    SPARK_DAEMON_MEMORY: 512m
+    LITTLE_WORDS_DATA: /data
+  networks: [cluster]
+x-worker: &worker
+  <<: *spark
+  depends_on:
+    master:
+      condition: service_healthy
+  mem_limit: 4g
+  cpus: 1.25
+  restart: unless-stopped
+services:
+  master:
+    <<: *spark
+    hostname: master
+    command: ["spark-class", "org.apache.spark.deploy.master.Master", "--host", "master", "--port", "7077", "--webui-port", "8080"]
+    ports: ["127.0.0.1:8080:8080"]
+    mem_limit: 1g
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://localhost:8080/"]
+      interval: 5s
+      timeout: 3s
+      retries: 30
+  worker1:
+    <<: *worker
+    hostname: worker1
+    command: ["spark-class", "org.apache.spark.deploy.worker.Worker", "--host", "worker1", "--cores", "1", "--memory", "3g", "--webui-port", "8081", "spark://master:7077"]
+    ports: ["127.0.0.1:8081:8081"]
+  worker2:
+    <<: *worker
+    hostname: worker2
+    command: ["spark-class", "org.apache.spark.deploy.worker.Worker", "--host", "worker2", "--cores", "1", "--memory", "3g", "--webui-port", "8081", "spark://master:7077"]
+    ports: ["127.0.0.1:8082:8081"]
+  worker3:
+    <<: *worker
+    hostname: worker3
+    command: ["spark-class", "org.apache.spark.deploy.worker.Worker", "--host", "worker3", "--cores", "1", "--memory", "3g", "--webui-port", "8081", "spark://master:7077"]
+    ports: ["127.0.0.1:8083:8081"]
+  driver:
+    <<: *spark
+    hostname: driver
+    command: ["sleep", "infinity"]
+    depends_on: [worker1, worker2, worker3]
+    mem_limit: 4g
+    cpus: 1.5
+    ports: ["127.0.0.1:4040:4040"]
+  producer:
+    <<: *spark
+    profiles: [live]
+    command: ["python", "src/producer.py"]
+    mem_limit: 384m
+    restart: unless-stopped
+    environment:
+      LITTLE_WORDS_DATA: /data
+      WIKI_USER_AGENT: ${WIKI_USER_AGENT:-LittleWords/1.0 (academic demo; https://github.com/lorenleey)}
+  orchestrator:
+    <<: *spark
+    profiles: [live]
+    hostname: orchestrator
+    command: ["python", "src/pipeline.py", "watch", "--interval", "60"]
+    environment:
+      LITTLE_WORDS_DATA: /data
+      SPARK_DRIVER_HOST: orchestrator
+      PYSPARK_PYTHON: /usr/local/bin/python
+    depends_on: [worker1, worker2, worker3, producer]
+    mem_limit: 4g
+    cpus: 1.5
+    ports: ["127.0.0.1:4041:4040"]
+    restart: unless-stopped
+  web:
+    <<: *spark
+    profiles: [web]
+    command: ["uvicorn", "src.api:app", "--host", "0.0.0.0", "--port", "8000"]
+    volumes:
+      - lake:/data:ro
+      - ./src:/app/src:ro
+      - ./web:/app/web:ro
+    ports: ["127.0.0.1:8000:8000"]
+    mem_limit: 384m
+    restart: unless-stopped
+volumes:
+  lake:
+networks:
+  cluster:
