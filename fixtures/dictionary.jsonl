@@ -1,0 +1,40 @@
+{"word": "otter", "lang_code": "en", "pos": "noun", "senses": [{"glosses": ["A semiaquatic mammal with dense fur."]}]}
+{"word": "fox", "lang_code": "en", "pos": "noun", "senses": [{"glosses": ["A small mammal with a pointed muzzle."]}]}
+{"word": "owl", "lang_code": "en", "pos": "noun", "senses": [{"glosses": ["A typically nocturnal bird with large eyes."]}]}
+{"word": "rabbit", "lang_code": "en", "pos": "noun", "senses": [{"glosses": ["A small mammal with long ears."]}]}
+{"word": "capybara", "lang_code": "en", "pos": "noun", "senses": [{"glosses": ["A large South American rodent."]}]}
+{"word": "seal", "lang_code": "en", "pos": "noun", "senses": [{"glosses": ["A marine mammal with flippers."]}]}
+{"word": "whale", "lang_code": "en", "pos": "noun", "senses": [{"glosses": ["A large marine mammal."]}]}
+{"word": "panda", "lang_code": "en", "pos": "noun", "senses": [{"glosses": ["A bear-like mammal native to Asia."]}]}
+{"word": "frog", "lang_code": "en", "pos": "noun", "senses": [{"glosses": ["An amphibian animal that often lives near water."]}]}
+{"word": "moth", "lang_code": "en", "pos": "noun", "senses": [{"glosses": ["An insect related to butterflies."]}]}
+{"word": "apple", "lang_code": "en", "pos": "noun", "senses": [{"glosses": ["An edible fruit from an apple tree."]}]}
+{"word": "pear", "lang_code": "en", "pos": "noun", "senses": [{"glosses": ["A sweet fruit with a narrow neck."]}]}
+{"word": "mango", "lang_code": "en", "pos": "noun", "senses": [{"glosses": ["A tropical fruit with a large seed."]}]}
+{"word": "bread", "lang_code": "en", "pos": "noun", "senses": [{"glosses": ["A food made from baked dough."]}]}
+{"word": "rice", "lang_code": "en", "pos": "noun", "senses": [{"glosses": ["A cereal grain used as food."]}]}
+{"word": "plum", "lang_code": "en", "pos": "noun", "senses": [{"glosses": ["A small fruit with a stone."]}]}
+{"word": "peach", "lang_code": "en", "pos": "noun", "senses": [{"glosses": ["A soft fruit with a fuzzy skin."]}]}
+{"word": "berry", "lang_code": "en", "pos": "noun", "senses": [{"glosses": ["A small juicy fruit."]}]}
+{"word": "moon", "lang_code": "en", "pos": "noun", "senses": [{"glosses": ["A natural celestial body orbiting a planet."]}]}
+{"word": "star", "lang_code": "en", "pos": "noun", "senses": [{"glosses": ["A luminous celestial body."]}]}
+{"word": "planet", "lang_code": "en", "pos": "noun", "senses": [{"glosses": ["A celestial body orbiting a star."]}]}
+{"word": "comet", "lang_code": "en", "pos": "noun", "senses": [{"glosses": ["A small celestial body with a tail."]}]}
+{"word": "galaxy", "lang_code": "en", "pos": "noun", "senses": [{"glosses": ["A system of stars and other celestial matter."]}]}
+{"word": "orbit", "lang_code": "en", "pos": "noun", "senses": [{"glosses": ["The path of a celestial body around another."]}]}
+{"word": "book", "lang_code": "en", "pos": "noun", "senses": [{"glosses": ["A set of written pages bound together."]}]}
+{"word": "garden", "lang_code": "en", "pos": "noun", "senses": [{"glosses": ["A place where plants are cultivated."]}]}
+{"word": "cloud", "lang_code": "en", "pos": "noun", "senses": [{"glosses": ["A visible mass of water droplets in the air."]}]}
+{"word": "ocean", "lang_code": "en", "pos": "noun", "senses": [{"glosses": ["A large body of salt water."]}]}
+{"word": "café", "lang_code": "en", "pos": "noun", "senses": [{"glosses": ["A small establishment serving drinks."]}]}
+{"word": "light", "lang_code": "en", "pos": "noun", "senses": [{"glosses": ["Visible electromagnetic radiation."]}]}
+{"word": "otter", "lang_code": "en", "pos": "noun", "senses": [{"glosses": ["A semiaquatic mammal with dense fur."]}]}
+{"word": "  café  ", "lang_code": "en", "pos": "noun", "senses": [{"glosses": ["A small establishment serving drinks."]}]}
+{"word": "light", "lang_code": "en", "pos": "adj", "senses": [{"glosses": ["Not heavy."]}, {"glosses": ["Bright."]}]}
+{"word": "seal", "lang_code": "en", "pos": "noun", "senses": [{"glosses": ["A device used to close or authenticate something."]}]}
+{"word": "  ", "lang_code": "en", "pos": "noun", "senses": [{"glosses": ["Missing word."]}]}
+{"word": "unknown", "lang_code": "en", "pos": "noun", "senses": [{}]}
+{"word": "gato", "lang_code": "es", "pos": "noun", "senses": [{"glosses": ["Cat."]}]}
+{"word": "broken", "lang_code": "en", "pos": "noun"}
+{"word": "bad", "lang_code": "en", "pos": "noun", "senses": [{"tags": ["no-gloss"], "glosses": ["Placeholder."]}]}
+{"word": "broken JSON"
