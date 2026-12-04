@@ -132,3 +132,40 @@ def run_spark(name, action):
     # before the next one starts. Only one driver requests the three cores at once.
     subprocess.run([os.sys.executable,__file__,'_spark',name,*action],check=True)    
     
+def main():
+    p=argparse.ArgumentParser();p.add_argument('stage',choices=['bronze','silver','gold','publish','live','verify','audit','questions','all','watch','_spark']);p.add_argument('internal',nargs='?');p.add_argument('--interval',type=int,default=60);p.add_argument('--export-limit',type=int,default=50000);a=p.parse_args()
+    if a.interval<10 or a.export_limit<1: p.error('interval >=10; export limit >=1')
+    init_dirs(); manifest()
+    from publish import publish_dictionary, publish_activity
+    from analytics import bronze_audit, build_quality, business_questions
+    def spark_stage(name):
+        run_spark(name,['--export-limit',str(a.export_limit)])
+    def live_cycle():
+        spark_stage('ingest_events'); scala_silver('events'); spark_stage('gold_events')
+    try:
+        if a.stage=='_spark':
+            spark=session(a.internal)
+            try:
+                if a.internal=='publish': publish_dictionary(spark,a.export_limit);publish_activity(spark)
+                elif a.internal=='gold': gold(spark);build_quality(spark)
+                elif a.internal=='gold_events': gold_events(spark);publish_activity(spark)
+                elif a.internal=='audit': bronze_audit(spark)
+                elif a.internal=='questions': business_questions(spark)
+                elif a.internal in ('bronze','verify','ingest_events'): globals()[a.internal](spark)
+                else: raise ValueError('Unknown internal stage')
+            finally: spark.stop()
+        elif a.stage=='silver': scala_silver('historical')
+        elif a.stage=='live': live_cycle()
+        elif a.stage=='all':
+            spark_stage('bronze');spark_stage('audit');scala_silver('historical');spark_stage('gold');live_cycle();spark_stage('verify');spark_stage('questions');spark_stage('publish')
+        elif a.stage=='watch':
+            while True:
+                atomic_json(ROOT/'state'/'orchestrator.json',{'status':'running','updated_at':utcnow()})
+                live_cycle()
+                atomic_json(ROOT/'state'/'orchestrator.json',{'status':'ok','updated_at':utcnow(),'interval_seconds':a.interval})
+                time.sleep(a.interval)
+        else: spark_stage(a.stage)
+    except Exception as e:
+        atomic_json(ROOT/'reports'/'last_error.json',{'stage':a.stage,'at':utcnow(),'error':str(e)[:2000]}); traceback.print_exc();raise
+
+if __name__=='__main__': main()
