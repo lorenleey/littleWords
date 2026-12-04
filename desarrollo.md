@@ -240,3 +240,89 @@ Cinco páginas registran dos eventos cada una durante la captura, entre ellas `d
 Se descartan 14.610 de las 50.000 entradas del diccionario (29,22 %). El motivo más frecuente registrado es `invalid_json` según el esquema de lectura de Silver. No se descarta ningún registro de frecuencia.
 
 ![consulta de calidad](img/45-sql-calidad.png)
+
+## fase 8 · publicación y aplicación web
+
+Se publica Gold en una base SQLite de solo lectura y se exporta la actividad editorial en JSON.
+
+```powershell
+lw exec -T driver python src/pipeline.py publish
+lw --profile web up -d --no-build web
+```
+
+![publicación de Gold](img/46-publicacion-gold.png)
+
+Se comprueba el consumo mediante FastAPI y su documentación interactiva en `localhost:8000/docs`.
+
+![consulta de palabras mediante la API](img/47-api-palabras.png)
+
+![documentación de FastAPI](img/48-api-documentacion.png)
+
+Se mejora la interfaz en español con una estética editorial en crema, verde salvia y rosa. El explorador, las estadísticas y la sopa de letras consumen los datos publicados.
+
+![explorador](img/49-web-explorar.png)
+
+![estadísticas](img/50-web-estadisticas.png)
+
+![sopa de letras](img/51-web-juego.png)
+
+![inicio de little words](img/52-web-inicio.png)
+
+## fase 9 · automatización y orquestación
+
+Se parte de los 266 eventos únicos de la ejecución manual.
+
+![estado inicial](img/53-automatizacion-estado-inicial.png)
+
+```powershell
+lw --profile live up -d --no-build producer orchestrator
+lw --profile live --profile web ps
+```
+
+![servicios activos](img/54-automatizacion-contenedores.png)
+
+El productor recibe eventos continuamente. El orquestador ejecuta Bronze, Silver, Gold y la publicación de actividad, y espera 60 segundos antes del siguiente ciclo.
+
+```powershell
+lw logs --tail 100 orchestrator
+lw exec -T driver cat /data/state/orchestrator.json
+```
+
+![logs del orquestador](img/55-automatizacion-logs.png)
+
+![estado del orquestador](img/56-automatizacino-orquesta.png)
+
+Se comprueba que la API pasa de 266 a 516 y después a 971 eventos únicos, sin rechazos ni duplicados en esas mediciones. La web muestra los cambios recientes de la última publicación y consulta la actividad cada 30 segundos en Estadísticas.
+
+![actualización de la actividad en la web](img/57-automatizacion-web.png)
+
+## fase 10 · cierre y evidencias
+
+Se exportan los informes, el manifiesto y los archivos de consumo para conservar los resultados de la ejecución real.
+
+```powershell
+lw cp driver:/data/reports .\exports\reports
+lw cp driver:/data/raw/manifest.json .\exports\manifest.json
+lw cp driver:/data/serving/lexicon.sqlite .\exports\lexicon.sqlite
+lw cp driver:/data/serving/activity.json .\exports\activity.json
+```
+
+![archivos exportados](img/58-archivos-importados.png)
+
+Se repiten las seis pruebas unitarias, todas superadas en 0,084 segundos.
+
+```powershell
+lw exec -T driver python -m unittest discover -s tests -v
+```
+
+![pruebas finales](img/59-tests-finales.png)
+
+Se comprueba el consumo de recursos de los ocho contenedores durante la ejecución.
+
+```powershell
+docker stats --no-stream
+```
+
+![recursos de Docker](img/60-recursos-docker.png)
+
+Los datos históricos permanecen en el volumen `little-words_lake`. La actividad editorial se actualiza por ciclos y no modifica las definiciones históricas. Para detener el entorno conservando los datos se utiliza `lw --profile "*" down`, sin la opción `-v`.
