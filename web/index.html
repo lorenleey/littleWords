@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f8f6ee">
+  <meta name="description" content="Explora palabras en inglés, descubre los datos detrás del vocabulario y juega con little words.">
+  <title>little words — el diccionario vivo</title>
+  <link rel="stylesheet" href="/assets/style.css">
+</head>
+<body>
+  <svg class="icon-defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><symbol id="icon-arrow" viewBox="0 0 20 20"><path d="M4 16 16 4M7 4h9v9"/></symbol><symbol id="icon-refresh" viewBox="0 0 20 20"><path d="M16 8a6 6 0 1 0 1 5M16 3v5h-5"/></symbol></svg>
+  <a class="skip-link" href="#content">Saltar al contenido</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <button class="brand" type="button" data-tab="home" aria-label="little words, ir al inicio">
+        <svg class="brand-mark" viewBox="0 0 42 42" fill="none" aria-hidden="true"><path d="M21 36V15M21 25c-8 0-13-5-13-13 8 0 13 5 13 13ZM21 21c0-9 5-15 13-16 0 9-5 15-13 16Z" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><circle cx="21" cy="36" r="2" fill="currentColor"/></svg>
+        <span class="brand-name">little words<span class="brand-dot">.</span><small>el diccionario vivo</small></span>
+      </button>
+      <nav class="main-nav" aria-label="Menú principal">
+        <button type="button" data-tab="home" class="active" aria-current="page">inicio</button>
+        <button type="button" data-tab="explore">explorar</button>
+        <button type="button" data-tab="analytics">estadísticas</button>
+        <button type="button" data-tab="play">jugar</button>
+      </nav>
+      <span id="mode" class="data-mode" aria-live="polite">Conectando con los datos…</span>
+    </div>
+  </header>
+  <main id="content">
+    <div id="error" class="global-error" role="alert" hidden></div>
+    <section id="home" class="tab home-page" aria-labelledby="home-title">
+      <div class="home-intro">
+        <div class="intro-copy">
+          <h1 id="home-title">Cada palabra abre <em>un pequeño mundo.</em></h1>
+          <p class="intro-text">Busca vocabulario en inglés, lee sus significados originales y vuelve a encontrarte con las palabras mientras juegas.</p>
+          <form id="home-search" class="home-search" role="search">
+            <label for="home-q">¿Qué palabra quieres descubrir?</label>
+            <div class="search-line"><input id="home-q" type="search" placeholder="Escribe una palabra en inglés" maxlength="80" autocomplete="off"><button type="submit" class="button button-primary">Buscar palabra <svg class="icon" aria-hidden="true"><use href="#icon-arrow"/></svg></button></div>
+          </form>
+          <p class="search-hint">La búsqueda encuentra palabras que empiezan por lo que escribas.</p>
+        </div>
+        <div class="intro-art" aria-hidden="true"><span class="art-word">Aa</span><span class="art-stem"></span><span class="art-leaf leaf-one"></span><span class="art-leaf leaf-two"></span><span class="art-leaf leaf-three"></span><span class="art-caption">un diccionario vivo</span></div>
+      </div>
+      <div class="home-data-head"><div><h2>Un diccionario que también cuenta historias.</h2><p>Estas cifras proceden de la versión publicada del conjunto de datos.</p></div><span id="home-data-source" class="source-note">Esperando datos…</span></div>
+      <div id="stats" class="metrics" aria-live="polite"><p class="loading-note">Cargando indicadores…</p></div>
+      <div class="routes" aria-label="Qué puedes hacer">
+        <button type="button" data-tab="explore" class="route route-explore"><span class="route-index">Descubrir</span><strong>Explorar palabras</strong><span>Significados, categorías y frecuencia de un vistazo.</span><svg class="route-arrow icon" aria-hidden="true"><use href="#icon-arrow"/></svg></button>
+        <button type="button" data-tab="analytics" class="route route-analytics"><span class="route-index">Comprender</span><strong>Leer las estadísticas</strong><span>Cómo se distribuye el léxico y qué ocurre en Wikcionario.</span><svg class="route-arrow icon" aria-hidden="true"><use href="#icon-arrow"/></svg></button>
+        <button type="button" data-tab="play" class="route route-play"><span class="route-index">Practicar</span><strong>Jugar con letras</strong><span>Encuentra palabras en una sopa creada con el vocabulario publicado.</span><svg class="route-arrow icon" aria-hidden="true"><use href="#icon-arrow"/></svg></button>
+      </div>
+    </section>
+    <section id="explore" class="tab content-page" aria-labelledby="explore-title" hidden>
+      <div class="page-heading"><div><h1 id="explore-title">Explorar palabras<span class="heading-mark">.</span></h1><p>Una palabra puede tener más de un significado. Descubre sus acepciones originales y el contexto que aportan los datos.</p></div><span id="export-note" class="source-note"></span></div>
+      <form id="search-form" class="explore-search" role="search"><div class="field field-word"><label for="q">Palabra o comienzo</label><input id="q" type="search" placeholder="Por ejemplo, otter" maxlength="80" autocomplete="off"></div><div class="field field-pos"><label for="pos">Categoría gramatical</label><select id="pos"><option value="">Todas las categorías</option><option value="NOUN">Sustantivo</option><option value="VERB">Verbo</option><option value="ADJ">Adjetivo</option><option value="ADV">Adverbio</option><option value="PROPN">Nombre propio</option><option value="PRON">Pronombre</option></select></div><button type="submit" class="button button-primary">Buscar</button></form>
+      <div class="result-heading"><h2>Palabras publicadas</h2><p id="results-status" role="status" aria-live="polite">Cargando palabras…</p></div>
+      <div id="words" class="word-grid" aria-live="polite" aria-busy="true"></div>
+      <div class="pagination"><button id="prev" type="button" class="button button-quiet" disabled>Anterior</button><span id="page-label" aria-live="polite"></span><button id="next" type="button" class="button button-quiet" disabled>Siguiente</button></div>
+    </section>
+    <section id="analytics" class="tab content-page" aria-labelledby="analytics-title" hidden>
+      <div class="page-heading"><div><h1 id="analytics-title">Las palabras en cifras<span class="heading-mark">.</span></h1><p>Una lectura del vocabulario publicado, su cobertura y la actividad editorial de la edición inglesa de Wikcionario.</p></div><button id="refresh" type="button" class="button button-quiet">Actualizar datos <svg class="icon" aria-hidden="true"><use href="#icon-refresh"/></svg></button></div>
+      <div class="data-section-head"><span class="section-stamp">Vocabulario histórico</span><p>Palabras, glosas y frecuencias procedentes de las fuentes históricas procesadas.</p></div>
+      <div class="chart-grid"><article class="data-panel"><div class="panel-heading"><h2>Categorías gramaticales</h2><p>Entradas por tipo de palabra</p></div><div id="pos-chart" class="bar-chart" aria-live="polite"></div></article><article class="data-panel"><div class="panel-heading"><h2>Niveles MCER estimados</h2><p>Estimación de la fuente; no es una evaluación pedagógica</p></div><div id="cefr-chart" class="bar-chart" aria-live="polite"></div></article></div>
+      <article class="quality-panel"><div class="panel-heading"><h2>Calidad y cobertura</h2><p>Qué entró en el pipeline y qué quedó disponible para explorar</p></div><div id="quality" class="quality-grid" aria-live="polite"></div></article>
+      <div class="data-section-head editorial-head"><span class="section-stamp section-stamp-live">Actividad editorial</span><p>Ediciones y páginas nuevas de la edición inglesa de Wikcionario. No equivalen a palabras inglesas nuevas ni a frecuencia de uso. Horas en UTC.</p></div>
+      <article class="activity-panel"><div class="panel-heading panel-heading-inline"><div><h2>El pulso de Wikcionario</h2><p id="activity-status" role="status">Cargando actividad…</p></div><span id="live-note" class="data-mode">Esperando datos…</span></div><div id="activity-chart" class="bar-chart activity-chart" aria-live="polite"></div><p class="chart-note">Intervalos de cinco minutos con actividad. Los intervalos sin registros no se muestran como ceros. La vista consulta la publicación cada 30 segundos mientras está abierta.</p></article>
+      <div class="chart-grid activity-details"><article class="data-panel"><div class="panel-heading"><h2>Páginas más editadas</h2><p>Según los eventos capturados</p></div><div id="top-pages" class="bar-chart"></div></article><article class="data-panel"><div class="panel-heading"><h2>Cambios recientes</h2><p>Últimos eventos disponibles en la publicación</p></div><div id="latest" class="change-list"></div></article></div>
+    </section>
+    <section id="play" class="tab content-page play-page" aria-labelledby="play-title" hidden>
+      <div class="page-heading"><div><h1 id="play-title">Un jardín de letras<span class="heading-mark">.</span></h1><p>Elige un tema y encuentra las palabras escondidas. Selecciona la primera y la última letra de cada palabra.</p></div></div>
+      <div class="game-toolbar"><div class="field"><label for="theme">Temática</label><select id="theme"><option value="Animals">Animales</option><option value="Food">Comida</option><option value="Space">Espacio</option><option value="Mixed">Variado</option></select></div><button type="button" class="button button-primary" id="new-puzzle">Nueva partida</button><p>Las palabras pueden estar en horizontal, vertical o diagonal.</p></div>
+      <div class="puzzle-layout"><div class="puzzle-board"><div class="board-top"><span>Sopa de letras</span><span id="game-counter">0 encontradas</span></div><div class="board-scroll"><div id="grid" role="group" aria-label="Cuadrícula de la sopa de letras" aria-busy="true"></div></div></div><aside class="game-side"><div class="game-side-top"><svg class="small-flower" viewBox="0 0 42 42" fill="none" aria-hidden="true"><path d="M21 36V15M21 25c-8 0-13-5-13-13 8 0 13 5 13 13ZM21 21c0-9 5-15 13-16 0 9-5 15-13 16Z" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><circle cx="21" cy="36" r="2" fill="currentColor"/></svg><h2 id="theme-title">Tus palabras</h2><p>Busca las palabras de esta partida. Los temas se asignan con reglas aproximadas.</p></div><div id="word-list" class="word-list"></div><p id="puzzle-status" class="game-status" role="status" aria-live="polite">Preparando partida…</p></aside></div>
+    </section>
+    <footer><div class="footer-brand">little words<span>.</span></div><p>Un proyecto de ingeniería de datos sobre léxico inglés.</p><div class="footer-links"><a href="https://kaikki.org/dictionary/English/" target="_blank" rel="noopener">Kaikki / Wiktextract</a><a href="https://en.wiktionary.org/" target="_blank" rel="noopener">Colaboradores de Wikcionario</a><a href="https://github.com/natema/wordhoard" target="_blank" rel="noopener">Wordhoard</a><a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0 (datos de origen)</a><a href="/docs">API</a></div></footer>
+  </main>
+  <script src="/assets/app.js" defer></script>
+</body>
+</html>
